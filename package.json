@@ -1,0 +1,23 @@
+{
+  "name": "restova",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-powered restaurant management platform for modern restaurants",
+  "packageManager": "pnpm@10.12.4",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter './apps/*' --filter backend dev",
+    "build": "pnpm -r --if-present build",
+    "lint": "pnpm -r --if-present lint",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "docker:validate": "docker compose config",
+    "db:generate": "pnpm --filter backend prisma:generate",
+    "db:migrate": "pnpm --filter backend prisma:migrate"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  }
+}
